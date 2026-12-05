@@ -2,11 +2,15 @@
 // En el proyecto, después de esta validación se invoca a Supabase Auth.
 import { validarCorreo } from './validacionCorreo.js'
 
+const DOMINIO_INSTITUCIONAL = 'utp.edu.pe'
 const LONGITUD_MINIMA_CONTRASENA = 8
 
 export function registrarUsuario({ correo, contrasena } = {}) {
-  if (!validarCorreo(correo)) {
-    return { ok: false, error: 'El correo ingresado no es válido.' }
+  if (!validarCorreo(correo, { dominioPermitido: DOMINIO_INSTITUCIONAL })) {
+    return {
+      ok: false,
+      error: `El correo no es válido o no es institucional (@${DOMINIO_INSTITUCIONAL}).`,
+    }
   }
   if (typeof contrasena !== 'string' || contrasena.length < LONGITUD_MINIMA_CONTRASENA) {
     return {
