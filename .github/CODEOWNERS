@@ -4,10 +4,10 @@
 # de estas personas es obligatoria. Prevalece la última regla que coincide.
 
 # Regla general: QA revisa todo lo que llega a main.
-*                    @usuario-qa
+*                    @CyberPigeonn
 
 # Automatización y configuración del repositorio: líder de CI/CD y QA.
-/.github/            @usuario-lider-cicd @usuario-qa
-/package.json        @usuario-lider-cicd @usuario-qa
-/package-lock.json   @usuario-lider-cicd @usuario-qa
-/vite.config.js      @usuario-lider-cicd @usuario-qa
+/.github/            @sebastiansantinotuerosfajardo-ui @CyberPigeonn
+/package.json        @sebastiansantinotuerosfajardo-ui @CyberPigeonn
+/package-lock.json   @sebastiansantinotuerosfajardo-ui @CyberPigeonn
+/vite.config.js      @sebastiansantinotuerosfajardo-ui @CyberPigeonn
