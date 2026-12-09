@@ -6,11 +6,9 @@ const DOMINIO_INSTITUCIONAL = 'utp.edu.pe'
 const LONGITUD_MINIMA_CONTRASENA = 8
 
 export function registrarUsuario({ correo, contrasena } = {}) {
-  if (!validarCorreo(correo, { dominioPermitido: DOMINIO_INSTITUCIONAL })) {
-    return {
-      ok: false,
-      error: `El correo no es válido o no es institucional (@${DOMINIO_INSTITUCIONAL}).`,
-    }
+  const validacion = validarCorreo(correo, { dominioPermitido: DOMINIO_INSTITUCIONAL })
+  if (!validacion.valido) {
+    return { ok: false, error: validacion.mensaje }
   }
   if (typeof contrasena !== 'string' || contrasena.length < LONGITUD_MINIMA_CONTRASENA) {
     return {
